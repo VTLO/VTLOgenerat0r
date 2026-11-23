@@ -1,49 +1,79 @@
-# VTLOgenerat0r
+<p align="center">
+  <img src="assets/banner.svg" alt="VTLOgenerat0r" width="100%">
+</p>
 
-**A native Google-dorking recon tool for authorized bug-bounty & pentest work.**
+<p align="center">
+  <img alt="Licence" src="https://img.shields.io/badge/LICENCE-MIT-3dff8f?style=for-the-badge&labelColor=444">
+  <img alt="Moteur" src="https://img.shields.io/badge/MOTEUR-KOTLIN%20%2B%20JS-2fd6ff?style=for-the-badge&labelColor=444">
+  <br>
+  <img alt="Plateformes" src="https://img.shields.io/badge/ANDROID%20%C2%B7%20WEB%20(PC)%20%C2%B7%20LINUX%20%C2%B7%20WINDOWS%20%C2%B7%20MACOS-8b5cf6?style=for-the-badge">
+</p>
 
-By **VTLO**.
+# ∇TLO · VTLOgenerat0r
 
-Ported from [`scripts/dork_runner.py`](scripts/dork_runner.py) → native Android app (Kotlin) + PC web app (vanilla JS).
+> Générez des dorks Google ciblés, vérifiez lesquels répondent vraiment,
+> et enchaînez les pistes. Sur mobile comme sur PC.
 
-## 📱 Builds
+**VTLOgenerat0r** est un assistant de reconnaissance par *Google dorking* pour le
+**bug bounty et les pentests autorisés**. Il part d'un domaine dans le périmètre,
+construit des requêtes de recherche, signale celles qui renvoient des résultats,
+puis propose des pistes de suite — le tout sans scraping de google.com.
 
-- **Android APK** (`dist/VTLOgenerat0r.apk`) — minSdk 24 (Android 7) → targetSdk 34 (Android 14)
-- **PC / web app** (`dist/web/index.html`) — no install, no dependencies
+<p align="center">
+  <img src="assets/screenshot.png" alt="Interface web de VTLOgenerat0r" width="420">
+</p>
 
-[**→ Download and run**](dist/README.md)
+## Fonctionnalités
 
-## Features
+| | |
+|---|---|
+| **98 dorks de base** | 10 catégories : `credentials`, `pii`, `admin`, `errors`, `cloud`, `subdomains`, `params`, `leaks`, `github`, `juicy` |
+| **Auto-check** | Vérifie quels dorks renvoient des résultats via l'API officielle *Google Programmable Search* (votre propre clé) |
+| **Chaînage** | À partir d'un résultat, génère des dorks de suivi limités à la cible (sous-domaine, bucket, paramètres) |
+| **Moteur génératif** | Crée de nouveaux dorks inédits, dédoublonnés et stockés en base ; pondérés par le taux de réussite observé (bandit en ligne — pas un réseau de neurones) |
+| **Guide animé en français** | Présenté au premier lancement, rejouable (appui long sur le titre / bouton *Guide*) |
+| **Export** | Rapport cliquable et export `.txt` |
 
-- **98 seed dorks** across 10 categories (`credentials`, `pii`, `admin`, `errors`, `cloud`, `subdomains`, `params`, `leaks`, `github`, `juicy`)
-- **Auto-check** — which dorks return results (via Google Programmable Search API)
-- **Chaining** — pivot from a hit into scoped follow-up dorks
-- **Generative engine** — synthesize new dorks with feedback-weighted learning
-- **Animated French guide** — first-launch walkthrough on both builds
-- **Click & export** — view results in-app, export as `.txt`
+## Téléchargements
 
-Both builds use your own **Google Programmable Search (Custom Search JSON API)** key for auto-check — not scraping, stored locally.
+| Version | Fichier |
+|---|---|
+| Android 7+ | [`dist/VTLOgenerat0r.apk`](dist/VTLOgenerat0r.apk) |
+| PC / Web | [`dist/web/index.html`](dist/web/index.html) — aucune installation |
 
-## Project Structure
+```bash
+# Android
+adb install -r dist/VTLOgenerat0r.apk
+
+# Web (PC)
+cd dist/web && python3 -m http.server 8080   # puis http://localhost:8080
+```
+
+Détails : [`dist/README.md`](dist/README.md) · Code Android : [`android/README.md`](android/README.md)
+
+## Auto-check : configuration
+
+1. Créez une clé API et un moteur de recherche sur
+   <https://developers.google.com/custom-search/v1/overview> (gratuit : 100 requêtes/jour).
+2. Saisissez-les dans **Settings** — ils restent stockés localement.
+3. Sans clé, l'application fonctionne comme générateur de liens cliquables.
+
+## Structure
 
 ```
 VTLOgenerat0r/
-├── dist/                    # Downloadable builds
-│   ├── VTLOgenerat0r.apk   # Android
-│   └── web/                 # PC web app
-│       ├── index.html
-│       └── app.js
-├── android/                 # Kotlin source
-│   └── src/main/java/com/shuvonsec/dorkrunner/
-└── scripts/dork_runner.py   # Original Python dork generator
+├── assets/               # bannière et capture
+├── dist/                 # builds téléchargeables (APK + web)
+├── android/              # source Kotlin
+└── scripts/dork_runner.py  # générateur Python d'origine
 ```
 
-[Android source details](android/README.md)
+## Usage responsable
 
-## Use Only for Authorized Targets
-
-This tool generates search links for recon. Use only on targets you are explicitly authorized to test (bug-bounty programs, authorized pentests, etc.).
+À utiliser **uniquement** sur des cibles pour lesquelles vous avez une autorisation
+explicite (programmes de bug bounty, pentests mandatés). Lisez toujours le périmètre
+avant de tester.
 
 ---
 
-**Free tier:** 100 Custom Search queries/day. Auto-check caps each run at 50 queries and spaces requests to fit within limits.
+<p align="center"><sub>MIT · VTLO</sub></p>
